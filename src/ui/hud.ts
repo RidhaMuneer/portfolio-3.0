@@ -59,6 +59,7 @@ export class Hud {
   private dotRects: { x: number; y: number; s: number }[] = [];
   private muteRect = { x: 0, y: 0, s: 0 };
   private helpRect = { x: 0, y: 0, s: 0 };
+  private hotbarBottom = 70;
   private metas: NpcMeta[];
   private icons: HTMLCanvasElement[];
   private accents: string[];
@@ -166,15 +167,16 @@ export class Hud {
     g.fillRect(x0 + 92, py - 10, bw, 8);
     g.fillStyle = '#e6b83c';
     g.fillRect(x0 + 93, py - 9, (bw - 2) * (s.metCount / s.total), 6);
+    this.hotbarBottom = py + 6;
   }
 
   // --- minimap ------------------------------------------------------------------
 
   private drawMinimap(g: CanvasRenderingContext2D, w: number, s: HudDrawState, compact: boolean): void {
-    const mw = compact ? w - 24 : Math.min(w * 0.42, 540);
+    const mw = compact ? w - 24 : Math.min(w * 0.4, 460);
     const mh = 24;
-    const mx = compact ? 12 : (w - mw) / 2;
-    const my = compact ? 76 : 10;
+    const mx = 12;
+    const my = this.hotbarBottom + 8;
     this.dotRects = [];
 
     g.fillStyle = 'rgba(14,19,44,0.8)';
@@ -213,17 +215,15 @@ export class Hud {
     g.closePath();
     g.fill();
 
-    g.font = `11px ${FONT_BODY}`;
-    g.fillStyle = 'rgba(220,228,255,0.55)';
-    g.textAlign = 'center';
-    g.fillText('map — click a lit square to fast travel', mx + mw / 2, my + mh + 12);
-    g.textAlign = 'left';
+    g.font = `12px ${FONT_BODY}`;
+    g.fillStyle = 'rgba(220,228,255,0.5)';
+    g.fillText('map · lit square = fast travel', mx + 4, my + mh + 13);
   }
 
   // --- hearts / aura / buttons -----------------------------------------------------
 
   private drawRightCluster(g: CanvasRenderingContext2D, w: number, s: HudDrawState, compact: boolean): void {
-    let y = compact ? 116 : 12;
+    let y = 12;
     if (!compact) {
       // hearts
       const hs = 18;

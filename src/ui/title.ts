@@ -52,33 +52,35 @@ export class TitleScreen {
     g.fillText("RIDHA'S", cx, logoY);
     g.fillText('WORLD', cx, logoY + size * 1.25);
 
-    // splash text, minecraft-style
+    // splash text, minecraft-style — hangs off the logo's bottom-right corner
     const splash = splashes[this.splashIdx];
     g.save();
-    g.translate(cx + size * 3.4, logoY + size * 1.5);
-    g.rotate(-0.12);
+    g.translate(cx + size * 2.2, logoY + size * 1.72);
+    g.rotate(-0.1);
     const pulse = 1 + Math.sin(time * 5) * 0.05;
     g.scale(pulse, pulse);
-    g.font = `${Math.max(10, size * 0.26)}px ${FONT_PIXEL}`;
+    const splashSize = Math.min(size * 0.24, 620 / splash.length);
+    g.font = `${Math.max(9, splashSize)}px ${FONT_PIXEL}`;
     outlineText(g, splash, 0, 0, '#ffe95c');
     g.restore();
 
     // subtitle
     g.font = `${Math.max(16, size * 0.44)}px ${FONT_BODY}`;
-    outlineText(g, '— a full-stack adventure —', cx, logoY + size * 2.15, '#cfd8ff');
+    outlineText(g, '— a full-stack adventure —', cx, logoY + size * 2.45, '#cfd8ff');
     g.font = `${Math.max(14, size * 0.36)}px ${FONT_BODY}`;
-    outlineText(g, profile.role, cx, logoY + size * 2.6, '#8fa0d8');
+    outlineText(g, profile.role, cx, logoY + size * 2.9, '#8fa0d8');
 
-    // enter prompt
+    // enter prompt — below the logo block, never overlapping it
+    const promptY = Math.max(h * 0.72, logoY + size * 3.6);
     const blink = 0.55 + 0.45 * Math.sin(time * 3.2);
     g.globalAlpha = blink;
     g.font = `${Math.max(11, size * 0.3)}px ${FONT_PIXEL}`;
-    outlineText(g, '▶ CLICK TO ENTER ◀', cx, h * 0.66, '#ffffff');
+    outlineText(g, '▶ CLICK TO ENTER ◀', cx, promptY, '#ffffff');
     g.globalAlpha = 1;
 
     if (saveInfo && saveInfo.met > 0) {
       g.font = `17px ${FONT_BODY}`;
-      outlineText(g, `save found — ${saveInfo.met}/${saveInfo.total} lore already unlocked`, cx, h * 0.66 + 28, '#98ff98');
+      outlineText(g, `save found — ${saveInfo.met}/${saveInfo.total} lore already unlocked`, cx, promptY + 28, '#98ff98');
     }
 
     // controls + credits

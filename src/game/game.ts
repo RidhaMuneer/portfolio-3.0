@@ -99,9 +99,6 @@ export class Game {
       onClose: () => this.player.stop(),
       onBlip: () => this.sfx.blip(),
       onLink: (label) => {
-        if (label.toLowerCase().includes('résumé') || label.toLowerCase().includes('resume')) {
-          this.unlock('resume');
-        }
         this.hud.feed(`opened: ${label}`, '#98ff98');
       },
     });
@@ -119,6 +116,9 @@ export class Game {
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    if (import.meta.env.DEV) {
+      (window as unknown as { __game?: Game }).__game = this;
+    }
     requestAnimationFrame((t) => this.frame(t));
   }
 
@@ -204,8 +204,14 @@ export class Game {
     this.particles.sparkle(this.player.x, this.player.y - 20, '#c9a0ff', 12);
   }
 
+  /** Ground sits ~2/3 down the screen regardless of viewport size. */
+  private camYFor(feetY: number): number {
+    return feetY - (this.cam.viewH / this.cam.zoom) * 0.16;
+  }
+
   private startGame(): void {
     this.state = 'play';
+    this.cam.snapTo(this.player.x, this.camYFor(this.player.y));
     this.sfx.ensure();
     this.sfx.muted = this.progress.muted;
     this.hud.feed("Ridha's World v3.0 — world loaded ✅", '#98ff98');
@@ -222,6 +228,10 @@ export class Game {
   private frame(now: number): void {
     const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
+    // some environments miss the resize event (e.g. viewport set mid-load)
+    if (this.cam.viewW !== window.innerWidth || this.cam.viewH !== window.innerHeight) {
+      this.resize();
+    }
     this.update(dt);
     this.render();
     requestAnimationFrame((t) => this.frame(t));
@@ -235,7 +245,7 @@ export class Game {
       this.title.update(dt);
       // slow cinematic pan
       const px = this.plan.spawnX + 500 + (Math.sin(this.time * 0.05) + 1) * 0.5 * this.plan.wPx * 0.5;
-      this.cam.follow(px, this.groundAt(px) - 70, 0, dt);
+      this.cam.follow(px, this.camYFor(this.groundAt(px)), 0, dt);
       this.cam.update(dt);
       if (input.tap || input.justPressed.has('enter') || input.justPressed.has(' ')) {
         this.startGame();
@@ -347,8 +357,16 @@ export class Game {
         this.player.jump();
       }
       if (input.justPressed.has('e')) {
-        const near = this.npcs.find((n) => n.inTalkRange(this.player.x));
-        if (near) this.openDialog(near);
+        const near = this.npcs.find((n) => Math.abs(n.x - this.player.x) < 150);
+        if (near) {
+          if (near.inTalkRange(this.player.x)) {
+            this.openDialog(near);
+          } else {
+            this.approachNpc = near;
+            const side = Math.sign(near.x - this.player.x) || 1;
+            this.player.targetX = near.x - side * 34;
+          }
+        }
       }
       if (input.justPressed.has('m')) this.onHudAction('mute', 0);
     }
@@ -461,7 +479,7 @@ export class Game {
         this.player.x = x;
         this.player.y = this.groundAt(x);
         this.player.stop();
-        this.cam.snapTo(x, this.player.y - 50);
+        this.cam.snapTo(x, this.camYFor(this.player.y));
         this.particles.sparkle(x, this.player.y - 24, '#c9a0ff', 16);
         this.fadeDir = -1;
       } else if (this.fade <= 0) {
@@ -470,7 +488,7 @@ export class Game {
     }
 
     // camera
-    this.cam.follow(this.player.x, this.player.y - 50, this.player.facing * 42, dt);
+    this.cam.follow(this.player.x, this.camYFor(this.player.y), this.player.facing * 42, dt);
     this.cam.update(dt);
     input.endFrame();
   }

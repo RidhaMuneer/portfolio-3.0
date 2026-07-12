@@ -29,7 +29,10 @@ export class Progress {
       if (!raw) return;
       const data = JSON.parse(raw) as SaveData;
       this.met = new Set(data.met ?? []);
-      this.achievements = new Set(data.ach ?? []);
+      // drop ids of achievements that no longer exist
+      this.achievements = new Set(
+        (data.ach ?? []).filter((id) => ACHIEVEMENTS.some((a) => a.id === id)),
+      );
       this.aura = data.aura ?? 0;
       this.bossDown = data.bossDown ?? false;
       this.muted = data.muted ?? false;

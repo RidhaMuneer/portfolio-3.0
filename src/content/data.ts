@@ -39,7 +39,6 @@ export const exhibits: ExhibitContent[] = [
       'Passionate about clean code, frontend performance and maintainable architecture.',
     ],
     tags: ['React', 'Next.js', 'TypeScript', 'Laravel', 'Node.js'],
-    links: [{ label: 'Résumé (PDF)', url: '/Ridha_Al-Furaiji_Resume.pdf' }],
   },
   {
     id: 'wls',
@@ -581,6 +580,5 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'capy', title: 'CHILL DETECTED', desc: 'communed with the capybara' },
   { id: 'afk', title: 'NPC BEHAVIOR', desc: 'stood still for 30 seconds' },
   { id: 'pylon', title: 'FAST TRAVEL', desc: 'teleported via the map' },
-  { id: 'resume', title: 'PAPERWORK ANDY', desc: 'opened the résumé' },
   { id: 'marathon', title: 'CARDIO ARC', desc: 'walked the length of the world' },
 ];
