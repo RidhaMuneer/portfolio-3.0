@@ -18,6 +18,16 @@ const C = {
   plank: '#9a6b42',
 };
 
+/** Set the body font at `px`, shrinking until `text` fits within `maxW`. */
+function fitFont(g: CanvasRenderingContext2D, text: string, px: number, maxW: number): void {
+  let size = px;
+  g.font = `${size}px ${FONT_BODY}`;
+  while (size > 8 && g.measureText(text).width > maxW) {
+    size -= 1;
+    g.font = `${size}px ${FONT_BODY}`;
+  }
+}
+
 /**
  * The whole terrain (tiles + static decor) is baked once into chunk canvases,
  * then each frame is just a couple of drawImage calls.
@@ -234,13 +244,17 @@ export class Terrain {
         break;
       case 'sign': {
         r(x + 7, gy - 12, 3, 12, C.woodDark);
-        r(x - 16, gy - 26, 50, 16, C.plank);
-        r(x - 16, gy - 26, 50, 2, '#b58455');
-        r(x - 16, gy - 12, 50, 2, C.woodDark);
+        // board sized to fit the label
         g.font = `12px ${FONT_BODY}`;
+        const label = d.text ?? '';
+        const bw = Math.max(46, Math.ceil(g.measureText(label).width) + 16);
+        const bx = x + 9 - Math.floor(bw / 2);
+        r(bx, gy - 26, bw, 16, C.plank);
+        r(bx, gy - 26, bw, 2, '#b58455');
+        r(bx, gy - 12, bw, 2, C.woodDark);
         g.textAlign = 'center';
         g.fillStyle = '#3a2413';
-        g.fillText(d.text ?? '', x + 9, gy - 15);
+        g.fillText(label, x + 9, gy - 15);
         g.textAlign = 'left';
         break;
       }
@@ -497,13 +511,13 @@ export class Terrain {
         r(x - 4, gy - 116, 156, 3, '#ff71ce'); // vice-city trim
         r(x - 4, gy - 55, 156, 3, '#01cdfe');
         g.textAlign = 'center';
-        g.font = `16px ${FONT_BODY}`;
+        fitFont(g, 'THIS PORTFOLIO SHIPPED', 16, 140);
         g.fillStyle = '#e8e2d4';
         g.fillText('THIS PORTFOLIO SHIPPED', x + 74, gy - 96);
-        g.font = `26px ${FONT_BODY}`;
+        fitFont(g, 'BEFORE GTA VI', 26, 140);
         g.fillStyle = '#ffe95c';
         g.fillText('BEFORE GTA VI', x + 74, gy - 74);
-        g.font = `13px ${FONT_BODY}`;
+        fitFont(g, '— certified 2026 moment —', 13, 140);
         g.fillStyle = '#8a8794';
         g.fillText('— certified 2026 moment —', x + 74, gy - 62);
         g.textAlign = 'left';

@@ -108,7 +108,7 @@ export class Hud {
     const compact = w < 760;
     this.drawHotbar(g, w, s, compact);
     this.drawMinimap(g, w, s, compact);
-    this.drawRightCluster(g, w, s, compact);
+    this.drawRightCluster(g, w, h, s, compact);
     this.drawFeed(g, h);
     this.drawBossBar(g, w, h, s);
     this.drawToast(g, w);
@@ -167,6 +167,14 @@ export class Hud {
     g.fillRect(x0 + 92, py - 10, bw, 8);
     g.fillStyle = '#e6b83c';
     g.fillRect(x0 + 93, py - 9, (bw - 2) * (s.metCount / s.total), 6);
+    // on small screens the aura counter shares this row instead of
+    // floating over the hotbar
+    if (compact) {
+      g.font = `16px ${FONT_BODY}`;
+      g.textAlign = 'right';
+      outlineText(g, `☆ ${s.aura} aura`, w - 12, py, '#ffe95c');
+      g.textAlign = 'left';
+    }
     this.hotbarBottom = py + 6;
   }
 
@@ -175,8 +183,14 @@ export class Hud {
   private drawMinimap(g: CanvasRenderingContext2D, w: number, s: HudDrawState, compact: boolean): void {
     const mw = compact ? w - 24 : Math.min(w * 0.4, 460);
     const mh = 24;
-    const mx = 12;
-    const my = this.hotbarBottom + 8;
+    // desktop: centered on screen — at the very top when it clears the
+    // hotbar and hearts, otherwise centered just below the hotbar row.
+    // compact: full width below the hotbar.
+    const mx = compact ? 12 : Math.round((w - mw) / 2);
+    const hotbarRight = 10 + this.metas.length * 46 + 10;
+    const heartsLeft = w - 12 - 10 * 20 - 10;
+    const fitsTop = !compact && mx > hotbarRight && mx + mw < heartsLeft;
+    const my = fitsTop ? 10 : this.hotbarBottom + 8;
     this.dotRects = [];
 
     g.fillStyle = 'rgba(14,19,44,0.8)';
@@ -217,23 +231,41 @@ export class Hud {
 
     g.font = `12px ${FONT_BODY}`;
     g.fillStyle = 'rgba(220,228,255,0.5)';
-    g.fillText('map · lit square = fast travel', mx + 4, my + mh + 13);
+    g.textAlign = 'center';
+    g.fillText('map · lit square = fast travel', mx + mw / 2, my + mh + 13);
+    g.textAlign = 'left';
   }
 
   // --- hearts / aura / buttons -----------------------------------------------------
 
-  private drawRightCluster(g: CanvasRenderingContext2D, w: number, s: HudDrawState, compact: boolean): void {
-    let y = 12;
-    if (!compact) {
-      // hearts
-      const hs = 18;
-      const total = 10;
-      const x0 = w - 12 - total * (hs + 2);
-      for (let i = 0; i < total; i++) {
-        this.heart(g, x0 + i * (hs + 2), y, hs);
-      }
-      y += hs + 10;
+  private drawRightCluster(
+    g: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+    s: HudDrawState,
+    compact: boolean,
+  ): void {
+    if (compact) {
+      // small screens: aura lives on the LORE row; only the two buttons
+      // remain, tucked into the bottom-right corner away from everything.
+      const bs = 34;
+      const y = h - bs - 12;
+      this.muteRect = { x: w - 12 - bs * 2 - 8, y, s: bs };
+      this.helpRect = { x: w - 12 - bs, y, s: bs };
+      this.drawButtons(g, s.muted);
+      return;
     }
+
+    // hearts
+    let y = 12;
+    const hs = 18;
+    const total = 10;
+    const x0 = w - 12 - total * (hs + 2);
+    for (let i = 0; i < total; i++) {
+      this.heart(g, x0 + i * (hs + 2), y, hs);
+    }
+    y += hs + 10;
+
     // aura
     g.font = `16px ${FONT_BODY}`;
     g.textAlign = 'right';
@@ -245,8 +277,12 @@ export class Hud {
     const bs = 30;
     this.muteRect = { x: w - 12 - bs * 2 - 6, y, s: bs };
     this.helpRect = { x: w - 12 - bs, y, s: bs };
+    this.drawButtons(g, s.muted);
+  }
+
+  private drawButtons(g: CanvasRenderingContext2D, muted: boolean): void {
     for (const [r, glyph] of [
-      [this.muteRect, s.muted ? '🔇' : '🔊'],
+      [this.muteRect, muted ? '🔇' : '🔊'],
       [this.helpRect, '?'],
     ] as const) {
       g.fillStyle = 'rgba(22,28,56,0.85)';

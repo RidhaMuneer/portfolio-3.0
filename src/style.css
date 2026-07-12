@@ -99,6 +99,7 @@ canvas#game {
   gap: 12px;
   align-items: center;
   padding-right: 34px;
+  flex-shrink: 0;
 }
 
 .dlg-portrait-box {
@@ -145,6 +146,11 @@ canvas#game {
   font-size: 20px;
   color: #fdf6dd;
   cursor: pointer;
+  /* never let the flex column squeeze this box — the text must stay inside */
+  flex-shrink: 0;
+  max-height: 32vh;
+  overflow-y: auto;
+  overflow-wrap: break-word;
 }
 
 .dlg-caret {
@@ -164,6 +170,8 @@ canvas#game {
 
 .dlg-details {
   margin-top: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #46549e #141a3c;
