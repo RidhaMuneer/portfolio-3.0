@@ -2,11 +2,7 @@
 
 A playable portfolio: a Terraria-inspired 2D RPG where every portfolio entry is
 an NPC living in a pixel-art world. Walk from the spawn to the world's edge,
-talk to the locals, collect their loot, and defeat the final boss
-(UNEMPLOYMENT, 1 HP, it is very weak).
-
-The sequel to [portfolio 2.0](../portfolio-2.0) — the same content that hung as
-framed exhibits in a 3D gallery now walks around and yaps.
+talk to the locals, collect their loot, and defeat the final boss.
 
 ## Stack
 
