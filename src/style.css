@@ -1,0 +1,386 @@
+/* Ridha's World — global styles. The game lives on one canvas; only the
+   dialog / help overlays are DOM (so text scrolls and links are real). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f24;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+canvas#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Dialog overlay — Terraria-flavored panel
+--------------------------------------------------------------------------- */
+
+.dlg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dlg.hidden {
+  display: none;
+}
+
+.dlg.help {
+  align-items: center;
+}
+
+.dlg-panel {
+  pointer-events: auto;
+  position: relative;
+  margin: 0 12px 20px;
+  width: min(720px, calc(100vw - 20px));
+  max-height: min(72vh, 620px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(178deg, rgba(46, 58, 116, 0.96), rgba(24, 30, 66, 0.97));
+  border: 2px solid #8ea0d8;
+  outline: 3px solid #0d1230;
+  border-radius: 8px;
+  padding: 12px 16px 14px;
+  color: #e8ecff;
+  font-family: 'VT323', monospace;
+  font-size: 19px;
+  line-height: 1.22;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65);
+}
+
+.dlg-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  background: #22294f;
+  color: #aab6e0;
+  border: 2px solid #0d1230;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dlg-close:hover {
+  color: #fff;
+  background: #35407a;
+}
+
+.dlg-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-right: 34px;
+}
+
+.dlg-portrait-box {
+  flex: 0 0 auto;
+  background: rgba(10, 14, 34, 0.7);
+  border: 2px solid #0d1230;
+  border-radius: 6px;
+  padding: 4px 6px 0;
+}
+
+.dlg-portrait {
+  width: 58px;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.dlg-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #0d1230;
+  margin-bottom: 6px;
+}
+
+.dlg-role {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  margin-left: 6px;
+}
+
+.dlg-kind {
+  font-size: 16px;
+  color: #aab6e0;
+}
+
+.dlg-greeting {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(10, 14, 34, 0.55);
+  border: 1px solid rgba(140, 160, 230, 0.35);
+  border-radius: 6px;
+  min-height: 3.2em;
+  font-size: 20px;
+  color: #fdf6dd;
+  cursor: pointer;
+}
+
+.dlg-caret {
+  animation: caret-blink 0.8s steps(1) infinite;
+  color: #ffe95c;
+}
+
+.dlg-caret.done {
+  display: none;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.dlg-details {
+  margin-top: 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #46549e #141a3c;
+  transition: opacity 0.35s ease;
+}
+
+.dlg-details.dlg-wait {
+  opacity: 0;
+}
+
+.dlg-blurb {
+  margin: 0 0 6px;
+  color: #d5dcff;
+}
+
+.dlg-meta {
+  color: #8fa0d8;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.dlg-quest {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #ffe95c;
+  margin: 10px 0 6px;
+  text-shadow: 1px 1px 0 #0d1230;
+}
+
+.dlg-highlights {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.dlg-highlights li {
+  margin-bottom: 3px;
+  color: #c9d2f5;
+}
+
+.dlg-highlights li::marker {
+  content: '◆ ';
+  color: #5cd8ff;
+  font-size: 14px;
+}
+
+.dlg-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dlg-tags span {
+  background: #1b2a5c;
+  border: 1px solid #46549e;
+  border-radius: 4px;
+  padding: 1px 8px 2px;
+  font-size: 16px;
+  color: #9fd0f5;
+}
+
+.dlg-loot {
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: rgba(20, 16, 8, 0.55);
+  border: 1px solid rgba(230, 184, 60, 0.5);
+  border-radius: 6px;
+  font-size: 17px;
+  color: #d8dcf0;
+}
+
+.dlg-flavor {
+  color: #8fa0d8;
+  font-size: 15px;
+}
+
+.rainbow {
+  animation: rainbow-cycle 2.4s linear infinite;
+}
+
+@keyframes rainbow-cycle {
+  0% { color: #ff9595; }
+  20% { color: #ffe95c; }
+  40% { color: #98ff98; }
+  60% { color: #5cd8ff; }
+  80% { color: #c9a0ff; }
+  100% { color: #ff9595; }
+}
+
+.dlg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dlg-btn {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(#4a63c8, #37478f);
+  border: 2px solid #0d1230;
+  border-radius: 6px;
+  padding: 4px 14px 5px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 2px 0 #0d1230;
+}
+
+.dlg-btn:hover {
+  filter: brightness(1.18);
+}
+
+.dlg-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.dlg-bye {
+  background: linear-gradient(#5c5470, #443e52);
+}
+
+/* ---------------------------------------------------------------------------
+   Help panel
+--------------------------------------------------------------------------- */
+
+.help-panel {
+  width: min(760px, calc(100vw - 20px));
+}
+
+.help-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #ffe95c;
+  text-shadow: 2px 2px 0 #0d1230;
+  margin: 2px 0 4px;
+}
+
+.help-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 4px;
+  list-style: none;
+}
+
+.help-list li {
+  margin-bottom: 4px;
+  color: #c9d2f5;
+}
+
+.help-p {
+  color: #aab6e0;
+  margin: 0;
+  font-size: 17px;
+}
+
+.help-ach {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-ach li {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.help-ach li b {
+  color: #ffe95c;
+  margin-right: 6px;
+}
+
+.help-ach li span {
+  color: #8fa0d8;
+}
+
+.help-ach li.not b,
+.help-ach li.not span {
+  color: #55608a;
+}
+
+.help-credits {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #66719c;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Small screens
+--------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .dlg-panel {
+    font-size: 17px;
+    padding: 10px 12px 12px;
+    margin-bottom: 8px;
+    max-height: 76vh;
+  }
+
+  .dlg-greeting {
+    font-size: 18px;
+  }
+
+  .dlg-name {
+    font-size: 11px;
+  }
+
+  .help-cols {
+    grid-template-columns: 1fr;
+  }
+}
