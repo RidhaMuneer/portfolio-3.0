@@ -1,5 +1,9 @@
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { Game } from './game/game';
+
+// Vercel Web Analytics — no-ops locally, reports page views once deployed.
+inject();
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
