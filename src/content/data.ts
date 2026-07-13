@@ -5,6 +5,7 @@ export const profile: Profile = {
   role: 'Software Engineer · Full-stack Developer',
   email: 'ridhamuner@gmail.com',
   github: 'RidhaMuneer',
+  linkedin: 'ridhamuneer',
   tagline:
     'Crafting future-proof applications — and the tools that speed up building them.',
 };

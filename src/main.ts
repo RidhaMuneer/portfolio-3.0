@@ -1,6 +1,7 @@
 import './style.css';
 import { inject } from '@vercel/analytics';
 import { Game } from './game/game';
+import { mountContactLinks } from './ui/contact';
 
 // Vercel Web Analytics — no-ops locally, reports page views once deployed.
 inject();
@@ -10,6 +11,8 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 const canvas = document.createElement('canvas');
 canvas.id = 'game';
 app.appendChild(canvas);
+
+mountContactLinks(app);
 
 /**
  * Wait (briefly) for the pixel fonts so canvas text bakes crisp on the very

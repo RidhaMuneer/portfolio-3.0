@@ -369,6 +369,52 @@ canvas#game {
 }
 
 /* ---------------------------------------------------------------------------
+   Contact bar — always-on links, bottom-left, clear of the canvas HUD
+--------------------------------------------------------------------------- */
+
+.contact-bar {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 15;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 6px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: #dfe6ff;
+  text-decoration: none;
+  background: rgba(22, 28, 56, 0.85);
+  border: 2px solid #0d1230;
+  outline: 1px solid rgba(120, 140, 220, 0.45);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 2px 0 #0d1230;
+}
+
+.contact-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.contact-link:hover {
+  color: #fff;
+  background: #35407a;
+  outline-color: #8ea0d8;
+}
+
+.contact-link:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------------------------------------------------------------------------
    Small screens
 --------------------------------------------------------------------------- */
 
@@ -390,5 +436,14 @@ canvas#game {
 
   .help-cols {
     grid-template-columns: 1fr;
+  }
+
+  /* icons only — keep the corner tiny so it never crowds the dialog panel */
+  .contact-link {
+    padding: 7px 9px;
+  }
+
+  .contact-link span {
+    display: none;
   }
 }

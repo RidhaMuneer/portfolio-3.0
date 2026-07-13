@@ -39,6 +39,9 @@ talk to the locals, collect their loot, and defeat the final boss.
   billboard about a certain game's release date, and the sacred numbers carved
   in stone somewhere mid-world.
 
+## Project preview
+![alt text](<Screenshot 2026-07-13 at 6.30.39 PM.png>) ![alt text](<Screenshot 2026-07-13 at 6.31.03 PM.png>) ![alt text](<Screenshot 2026-07-13 at 6.31.39 PM.png>)
+
 ## Run
 
 ```bash

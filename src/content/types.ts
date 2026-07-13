@@ -34,6 +34,7 @@ export interface Profile {
   role: string;
   email: string;
   github: string;
+  linkedin: string;
   tagline: string;
 }
 
