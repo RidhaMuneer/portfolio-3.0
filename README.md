@@ -40,7 +40,10 @@ talk to the locals, collect their loot, and defeat the final boss.
   in stone somewhere mid-world.
 
 ## Project preview
-![alt text](<Screenshot 2026-07-13 at 6.30.39 PM.png>) ![alt text](<Screenshot 2026-07-13 at 6.31.03 PM.png>) ![alt text](<Screenshot 2026-07-13 at 6.31.39 PM.png>)
+<img width="1708" height="943" alt="Screenshot 2026-07-13 at 6 31 39 PM" src="https://github.com/user-attachments/assets/63b8c3ee-ffa0-4522-be0a-8e483785f9c5" />
+<img width="1708" height="946" alt="Screenshot 2026-07-13 at 6 31 03 PM" src="https://github.com/user-attachments/assets/1b307290-21be-47b3-b261-e7a1f578f29c" />
+<img width="1710" height="946" alt="Screenshot 2026-07-13 at 6 30 39 PM" src="https://github.com/user-attachments/assets/40d9f6ad-159d-4738-ac04-aafa216bffdf" />
+
 
 ## Run
 
